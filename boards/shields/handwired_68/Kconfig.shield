@@ -1,1 +1,6 @@
 
+# Handwired 68-Key Keyboard
+# ZMK Shield Definition
+
+config SHIELD_HANDWIRED_68
+    def_bool $(shields_list_contains,handwired_68)

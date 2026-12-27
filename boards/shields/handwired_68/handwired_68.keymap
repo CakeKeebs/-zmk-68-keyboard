@@ -1,14 +1,19 @@
 /*
  * Handwired 68-Key Keyboard
- * Firmware: ZMK
  * Controller: AITRIP nRF52840
+ * Firmware: ZMK
  *
- * Default ANSI keymap
- * 68 keys, 5 physical rows
+ * Layer 0: Standard ANSI
+ * Layer 1: Bluetooth Management
+ *
+ * Tap Menu = Windows context menu
+ * Hold Menu = Bluetooth function layer
  */
 
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/bt.h>
+#include <dt-bindings/zmk/outputs.h>
 
 / {
     keymap {
@@ -44,8 +49,44 @@
 
                 /* Row 4: 10 keys */
                 &kp LCTRL  &kp LGUI   &kp LALT   &kp SPACE
-                &kp RALT   &kp K_APP  &kp RCTRL
+                &kp RALT   &lt 1 K_APP &kp RCTRL
                 &kp LEFT   &kp DOWN  &kp RIGHT
+            >;
+        };
+
+        bluetooth_layer {
+            display-name = "Bluetooth";
+
+            bindings = <
+                /* Row 0: Bluetooth profiles and controls */
+                &trans       &bt BT_SEL 0  &bt BT_SEL 1
+                &bt BT_SEL 2 &bt BT_SEL 3  &bt BT_SEL 4
+                &bt BT_PRV   &bt BT_NXT    &trans
+                &trans       &trans       &trans
+                &trans       &bt BT_CLR   &out OUT_USB
+
+                /* Row 1: Bluetooth output selection */
+                &trans &trans &trans &trans
+                &trans &trans &trans &trans
+                &trans &trans &trans &trans
+                &trans &trans &out OUT_BLE
+
+                /* Row 2: 14 transparent keys */
+                &trans &trans &trans &trans
+                &trans &trans &trans &trans
+                &trans &trans &trans &trans
+                &trans &trans
+
+                /* Row 3: 14 transparent keys */
+                &trans &trans &trans &trans
+                &trans &trans &trans &trans
+                &trans &trans &trans &trans
+                &trans &trans
+
+                /* Row 4: 10 transparent keys */
+                &trans &trans &trans &trans
+                &trans &trans &trans &trans
+                &trans &trans
             >;
         };
     };

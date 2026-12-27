@@ -1,1 +1,6 @@
+if SHIELD_GPIO_TEST
 
+config ZMK_KEYBOARD_NAME
+    default "AITRIP GPIO Test"
+
+endif

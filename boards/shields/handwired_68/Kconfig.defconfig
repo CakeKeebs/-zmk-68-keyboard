@@ -1,1 +1,10 @@
 
+# Handwired 68-Key Keyboard
+# Default Shield Configuration
+
+if SHIELD_HANDWIRED_68
+
+config ZMK_KEYBOARD_NAME
+    default "Handwired 68"
+
+endif

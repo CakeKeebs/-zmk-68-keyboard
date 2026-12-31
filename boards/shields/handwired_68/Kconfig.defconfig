@@ -5,6 +5,6 @@
 if SHIELD_HANDWIRED_68
 
 config ZMK_KEYBOARD_NAME
-    default "Handwired 68"
+    default "Rhonda 68"
 
 endif
